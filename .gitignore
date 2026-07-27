@@ -1,0 +1,15 @@
+# Diretório de build do Maven (compilações e arquivos temporários)
+/target/
+
+# Diretórios e arquivos do IntelliJ IDEA (ou outras IDEs)
+/.idea/
+*.iml
+*.ipr
+*.iws
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# WildFly caso tenha sido descompactado localmente na pasta do projeto
+/wildfly-*/
