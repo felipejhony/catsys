@@ -16,6 +16,9 @@ public class Turma {
     @Column(name = "COD_PROFESSOR", nullable = false)
     private Long professorId;
 
+    public Turma() {
+    }
+
     public Long getCodTurma() {
         return codTurma;
     }

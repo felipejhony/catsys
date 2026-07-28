@@ -1,10 +1,9 @@
 package br.eti.felipe.catsys.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "ALUNO")
 public class Aluno {
 
     @Id
@@ -17,8 +16,11 @@ public class Aluno {
     @Column(unique = true, nullable = false)
     private String matricula;
 
-    @Column(name = "COD_TURMA", nullable = false)
+    @Column(name = "COD_TURMA")
     private Long codTurma;
+
+    public Aluno() {
+    }
 
     public Long getCodAluno() {
         return codAluno;

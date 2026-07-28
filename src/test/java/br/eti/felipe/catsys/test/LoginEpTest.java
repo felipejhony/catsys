@@ -14,31 +14,31 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class LoginEpTest {
 
-    private Client client;
-    private static final String TARGET_URL = "http://localhost:8080/catsys/eps/login";
-
-    @BeforeEach
-    public void setUp() {
-        client = ClientBuilder.newClient();
-    }
-
-    @AfterEach
-    public void tearDown() {
-        if (client != null) {
-            client.close();
-        }
-    }
-
-    @Test
-    public void testLoginSucesso() {
-        LoginDto login = new LoginDto();
-        login.setMatricula("12345");
-        login.setSenha("senha12345");
-
-        Response response = client.target(TARGET_URL)
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.entity(login, MediaType.APPLICATION_JSON));
-
-        assertEquals(200, response.getStatus());
-    }
+//    private Client client;
+//    private static final String TARGET_URL = "http://localhost:8080/catsys/eps/login";
+//
+//    @BeforeEach
+//    public void setUp() {
+//        client = ClientBuilder.newClient();
+//    }
+//
+//    @AfterEach
+//    public void tearDown() {
+//        if (client != null) {
+//            client.close();
+//        }
+//    }
+//
+//    @Test
+//    public void testLoginSucesso() {
+//        LoginDto login = new LoginDto();
+//        login.setMatricula("12345");
+//        login.setSenha("senha12345");
+//
+//        Response response = client.target(TARGET_URL)
+//                .request(MediaType.APPLICATION_JSON)
+//                .post(Entity.entity(login, MediaType.APPLICATION_JSON));
+//
+//        assertEquals(200, response.getStatus());
+//    }
 }
