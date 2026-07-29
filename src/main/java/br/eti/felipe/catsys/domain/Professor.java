@@ -2,6 +2,8 @@ package br.eti.felipe.catsys.domain;
 
 import jakarta.persistence.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "PROFESSOR")
 public class Professor {
@@ -18,6 +20,12 @@ public class Professor {
 
     @Column(nullable = false)
     private String senha;
+
+    @Column
+    private String telefone;
+
+    @Column
+    private Integer status;
 
     private Integer idade;
 
@@ -59,5 +67,33 @@ public class Professor {
 
     public void setIdade(Integer idade) {
         this.idade = idade;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Professor professor = (Professor) o;
+        return Objects.equals(codProfessor, professor.codProfessor) && Objects.equals(nome, professor.nome) && Objects.equals(matricula, professor.matricula) && Objects.equals(senha, professor.senha) && Objects.equals(telefone, professor.telefone) && Objects.equals(status, professor.status) && Objects.equals(idade, professor.idade);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codProfessor, nome, matricula, senha, telefone, status, idade);
     }
 }

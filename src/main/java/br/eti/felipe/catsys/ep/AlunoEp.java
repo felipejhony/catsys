@@ -7,6 +7,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Path("/aluno")
@@ -20,20 +21,6 @@ public class AlunoEp {
     public List<Aluno> listar() {
 
         List<Aluno> list = alunoDao.listarTodos();
-
-        if(list.isEmpty()){
-            Aluno p1 = new Aluno();
-            p1.setNome("Felipe");
-            p1.setMatricula("12345");
-            alunoDao.salvar(p1);
-
-            Aluno p2 = new Aluno();
-            p2.setNome("Jose");
-            p2.setMatricula("54321");
-            alunoDao.salvar(p2);
-
-            list = alunoDao.listarTodos();
-        }
 
         return list;
     }
@@ -60,8 +47,8 @@ public class AlunoEp {
     @POST
     public Response criar(Aluno aluno) {
         try {
-            Aluno professorExistente = alunoDao.buscarPorMatricula(aluno.getMatricula());
-            if (professorExistente != null) {
+            Aluno alunoExistente = alunoDao.buscarPorMatricula(aluno.getMatricula());
+            if (alunoExistente != null) {
                 return Response.status(Response.Status.CONFLICT)
                         .entity("Já existe um aluno cadastrado com esta matrícula.")
                         .build();
@@ -84,6 +71,7 @@ public class AlunoEp {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
 
+        //TODO: atualizar resto dos dados
         alunoExistente.setNome(alunoAtualizado.getNome());
         alunoExistente.setMatricula(alunoAtualizado.getMatricula());
 
@@ -103,13 +91,14 @@ public class AlunoEp {
         return Response.noContent().build();
     }
 
-    @DELETE
-    @Path("/limpar-tudo")
-    public Response limparTudo() {
-        List<Aluno> lista = alunoDao.listarTodos();
-        for (Aluno p : lista) {
-            alunoDao.deletar(p.getCodAluno());
+    @GET
+    @Path("/turma/{codTurma}")
+    public Response buscarPorTurma(@PathParam("codTurma") Long codTurma) {
+        List<Aluno> alunos = alunoDao.buscarPorTurma(codTurma);
+        if (alunos == null) {
+            alunos = new ArrayList<>();
         }
-        return Response.noContent().build();
+        return Response.ok(alunos).build();
     }
+
 }

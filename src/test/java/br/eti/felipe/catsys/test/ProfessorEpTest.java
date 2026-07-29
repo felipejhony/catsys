@@ -33,16 +33,10 @@ public class ProfessorEpTest {
     @Inject
     private ProfessorEp professorEp;
 
+
+
     @Test
     @Order(1)
-    public void testListarProfessores() {
-        List<Professor> professores = professorEp.listar();
-
-        assertNotNull(professores, "A lista não deveria ser nula");
-    }
-
-    @Test
-    @Order(2)
     public void testCriarProfessor() {
         Professor novo = new Professor();
         novo.setNome("Ana Catequista");
@@ -57,6 +51,14 @@ public class ProfessorEpTest {
         Professor criado = (Professor) response.getEntity();
         assertNotNull(criado.getCodProfessor(), "O ID gerado não deveria ser nulo");
         assertEquals("Ana Catequista", criado.getNome());
+    }
+
+    @Test
+    @Order(2)
+    public void testListarProfessores() {
+        List<Professor> professores = professorEp.listar();
+
+        assertNotNull(professores, "A lista não deveria ser nula");
     }
 
     @Test

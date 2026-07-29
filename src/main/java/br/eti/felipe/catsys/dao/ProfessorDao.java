@@ -16,7 +16,6 @@ public class ProfessorDao extends Dao<Professor> {
                     .setParameter("matricula", matricula)
                     .getSingleResult();
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }

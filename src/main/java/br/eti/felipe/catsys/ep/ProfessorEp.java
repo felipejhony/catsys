@@ -21,24 +21,6 @@ public class ProfessorEp {
 
         List<Professor> list = professorDao.listarTodos();
 
-        if(list.isEmpty()){
-            Professor p1 = new Professor();
-            p1.setNome("Kaio Prof");
-            p1.setMatricula("12345");
-            p1.setSenha("senha12345");
-            p1.setIdade(16);
-            professorDao.salvar(p1);
-
-            Professor p2 = new Professor();
-            p2.setNome("Rod Prof");
-            p2.setMatricula("54321");
-            p2.setSenha("senha54321");
-            p2.setIdade(116);
-            professorDao.salvar(p2);
-
-            list = professorDao.listarTodos();
-        }
-
         return list;
     }
     @GET
@@ -106,16 +88,6 @@ public class ProfessorEp {
         }
 
         professorDao.deletar(id);
-        return Response.noContent().build();
-    }
-
-    @DELETE
-    @Path("/limpar-tudo")
-    public Response limparTudo() {
-        List<Professor> lista = professorDao.listarTodos();
-        for (Professor p : lista) {
-            professorDao.deletar(p.getCodProfessor());
-        }
         return Response.noContent().build();
     }
 

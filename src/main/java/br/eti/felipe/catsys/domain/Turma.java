@@ -2,6 +2,8 @@ package br.eti.felipe.catsys.domain;
 
 import jakarta.persistence.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "TURMA")
 public class Turma {
@@ -14,7 +16,7 @@ public class Turma {
     private String nome;
 
     @Column(name = "COD_PROFESSOR", nullable = false)
-    private Long professorId;
+    private Long codProfessor;
 
     public Turma() {
     }
@@ -35,11 +37,23 @@ public class Turma {
         this.nome = nome;
     }
 
-    public Long getProfessorId() {
-        return professorId;
+    public Long getCodProfessor() {
+        return codProfessor;
     }
 
-    public void setProfessorId(Long professorId) {
-        this.professorId = professorId;
+    public void setCodProfessor(Long codProfessor) {
+        this.codProfessor = codProfessor;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Turma turma = (Turma) o;
+        return Objects.equals(codTurma, turma.codTurma) && Objects.equals(nome, turma.nome) && Objects.equals(codProfessor, turma.codProfessor);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codTurma, nome, codProfessor);
     }
 }
